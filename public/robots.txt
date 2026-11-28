@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hkenterprise.co.in/sitemap.xml
+Sitemap: https://hkenterpise.com/sitemap.xml
