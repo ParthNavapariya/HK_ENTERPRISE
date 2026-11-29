@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useState } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Page } from "./types"
+import { trackPageView } from "./utils/analytics"
 import Navbar from "./components/layout/Navbar"
 import Footer from "./components/layout/Footer"
 import LogoIntro from "./components/ui/LogoIntro"
@@ -62,6 +63,11 @@ export default function App() {
     window.addEventListener("hashchange", update)
     return () => window.removeEventListener("hashchange", update)
   }, [])
+
+  // Send virtual pageview to Google Analytics on route/hash change
+  useEffect(() => {
+    trackPageView(route)
+  }, [route])
 
   // Observe .reveal elements whenever route changes
   useEffect(() => {

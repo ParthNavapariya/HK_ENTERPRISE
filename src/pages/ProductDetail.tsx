@@ -3,6 +3,7 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { COMPANY_INFO, products } from "../data/products"
 import { navigate } from "../utils/navigation"
+import { trackProductView, trackContactInquiry } from "../utils/analytics"
 import Eyebrow from "../components/ui/Eyebrow"
 import Button from "../components/ui/Button"
 import ProductVisual from "../components/ui/ProductVisual"
@@ -27,6 +28,9 @@ export default function ProductDetail({ category }: { category: string }) {
 
   useEffect(() => {
     setActiveImage(currentProduct.image)
+    if (currentProduct) {
+      trackProductView(currentProduct)
+    }
   }, [currentProduct])
 
   const relatedProducts = useMemo(() => {
@@ -326,6 +330,7 @@ export default function ProductDetail({ category }: { category: string }) {
 
   const handleWhatsappEnquiry = (e: React.MouseEvent) => {
     e.preventDefault()
+    trackContactInquiry("whatsapp", `${currentProduct.code || ""} ${currentProduct.name}`.trim())
     window.location.href = productWhatsappUrl
   }
 
